@@ -1,0 +1,32 @@
+[
+  {
+    "k": 1,
+    "questions": 8,
+    "precision_at_k": 0.875,
+    "recall_at_k": 0.875,
+    "mrr": 0.875,
+    "answer_relevance_simple": 0.689,
+    "faithfulness_llm_judge": null,
+    "avg_latency_ms": 5425
+  },
+  {
+    "k": 3,
+    "questions": 8,
+    "precision_at_k": 0.333,
+    "recall_at_k": 1.0,
+    "mrr": 0.938,
+    "answer_relevance_simple": 0.715,
+    "faithfulness_llm_judge": null,
+    "avg_latency_ms": 6535
+  },
+  {
+    "k": 5,
+    "questions": 8,
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 0.938,
+    "answer_relevance_simple": 0.779,
+    "faithfulness_llm_judge": null,
+    "avg_latency_ms": 8134
+  }
+]

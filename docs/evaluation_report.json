@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "k": 5,
+    "questions": 8,
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 0.938,
+    "answer_relevance_simple": 0.779,
+    "faithfulness_llm_judge": null,
+    "avg_latency_ms": 8122
+  },
+  "per_question": [
+    {
+      "id": "q1",
+      "question": "What is Retrieval-Augmented Generation?",
+      "relevant_ids": [
+        "doc1"
+      ],
+      "retrieved_ids": [
+        "doc1",
+        "doc2",
+        "doc3",
+        "doc4",
+        "doc5"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "\"Retrieval-Augmenteed Generation (RAG) is a technique that combines an information retrieval system with a large language model. It aims to improve the quality of retrieved documents by combining them with relevant context from a corpus.\"",
+      "answer_relevance_simple": 0.64,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 6048
+    },
+    {
+      "id": "q2",
+      "question": "Why is it necessary to evaluate a RAG system?",
+      "relevant_ids": [
+        "doc2"
+      ],
+      "retrieved_ids": [
+        "doc2",
+        "doc6",
+        "doc8",
+        "doc7",
+        "doc1"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "To evaluate a RAG system, it is necessary because retrieval and generation can fail independently, and evaluation measures both retrieval quality and answer quality. The evaluation workflow involves building a small dataset, indexing the corpus, running retrieval, generating answers, computing retrieval and generation metrics, analyzing failure rates, applying improvements, and repeating the cycle. Chunking strategies such as fixed-size chunking with overlap, sentence-based chunking, and semantic chunking are common, but chunk size affects both recall and context length passed to the generator. Retrieval-Augmenteed Generation (RAG) combines an information retrieval system with a large languaage model for generating grounded answers.",
+      "answer_relevance_simple": 1.0,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 9631
+    },
+    {
+      "id": "q3",
+      "question": "What does Mean Reciprocal Rank measure?",
+      "relevant_ids": [
+        "doc3"
+      ],
+      "retrieved_ids": [
+        "doc3",
+        "doc1",
+        "doc2",
+        "doc4",
+        "doc5"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "The Mean Reciprocal Rank (MRR) metric measures how early the first relevant document appears in a list of retrieved documents. It is an important evaluation metric for Retrieval-Augmenteed Generation (RAG), which combines information retrieval with a large language model to produce grounded answers.",
+      "answer_relevance_simple": 0.846,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 6405
+    },
+    {
+      "id": "q4",
+      "question": "What is Faithfulness in RAG evaluation?",
+      "relevant_ids": [
+        "doc4"
+      ],
+      "retrieved_ids": [
+        "doc4",
+        "doc1",
+        "doc8",
+        "doc2",
+        "doc3"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "In Retrieval-Augmenteed Generation (RAG), faithfulness checks whether every claim in the generated answer is supported by the retrieved context. Answer Relevance measures how well the answer directly addresses the user question. In RAG evaluation, a typical workflow involves building a small evaluation dataset, indexing the corpus, running retrieval and generating answers, computing retrieval and generation metrics, analyzing failure rates, and applying improvements to improve the system's performance.",
+      "answer_relevance_simple": 1.0,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 7648
+    },
+    {
+      "id": "q5",
+      "question": "How can retrieval quality be improved?",
+      "relevant_ids": [
+        "doc5"
+      ],
+      "retrieved_ids": [
+        "doc5",
+        "doc3",
+        "doc2",
+        "doc6",
+        "doc8"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "To improve retrieval quality, one approach is to increase the number of relevant documents retrieved using better chunking, adding re-rankings, expanding queries, or combining keyword search (BM25) with dense embedding techniques. Iterative evaluation helps choose the best configuration for each metric. Retrieval metrics such as Precisions@k, Recalls@k, and Mean Rank (MRR) are commonly used to evaluate RAG systems. Evaluating a RAG system is necessary because retrieval and generation can fail independently, and evaluating both retrieval quality and answer quality is useful for subjective metrics such as coherence and relevance. A LLM-as-judge technique is also useful for subjective metrics such as coherency and relevance.",
+      "answer_relevance_simple": 0.765,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 10251
+    },
+    {
+      "id": "q6",
+      "question": "What is the typical RAG evaluation workflow?",
+      "relevant_ids": [
+        "doc8"
+      ],
+      "retrieved_ids": [
+        "doc8",
+        "doc1",
+        "doc2",
+        "doc4",
+        "doc3"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "The typical RAG evaluation workflow involves building a small evaluation dataset, indexing the corpus, running retrieval and generation tasks on the dataset, generating answers, computing retrieval and generation metrics, analyzing failure rates, applying improvements, and repeating the cycle. The goal is to measure both retrieval quality and answer quality using generation metrics such as precision@k, recall@k, and MRR.",
+      "answer_relevance_simple": 0.5,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 7061
+    },
+    {
+      "id": "q7",
+      "question": "What are common retrieval metrics?",
+      "relevant_ids": [
+        "doc3"
+      ],
+      "retrieved_ids": [
+        "doc3",
+        "doc1",
+        "doc7",
+        "doc5",
+        "doc2"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer": "The question asks about the commonly used retrieval metrics such as Precisions@k, Recalls@k, and Mean Rank (MRR). These metrics measure how many relevant documents are retrieved, how many of them are relevant, and how early the first relevant document appears in the top-k results. The context is that retrieval-augmented generation combines an information retrieval system with a large language model to produce grounded answers. Chunking strategies, such as fixed-size chunks with overlap or semantic chunking, are also discussed. Retrieval quality can be improved by increasing k, using better chunking, adding re-ranking, expanding queries, and combining keyword search (BM25) with dense embedding. Evaluating a RAG system involves evaluating both retrieval quality and answer quality.",
+      "answer_relevance_simple": 0.625,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 10737
+    },
+    {
+      "id": "q8",
+      "question": "What does LLM-as-judge mean in evaluation?",
+      "relevant_ids": [
+        "doc6"
+      ],
+      "retrieved_ids": [
+        "doc3",
+        "doc6",
+        "doc1",
+        "doc4",
+        "doc2"
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "answer": "In evaluation, the LLM-as-judge technique involves scoring a language model's answer against a rubric that includes subjective metrics such as coherency and relevance. The judge model should be validated against human ratings to avoid bias. This technique is useful for evaluating subjective metrics such as coherence and relevance, but it should not be used to evaluate the quality of generated answers alone.",
+      "answer_relevance_simple": 0.857,
+      "faithfulness_llm_judge": null,
+      "latency_ms": 7202
+    }
+  ]
+}
