@@ -1,32 +1,46 @@
 [
   {
+    "retriever": "bm25",
     "k": 1,
-    "questions": 8,
-    "precision_at_k": 0.875,
-    "recall_at_k": 0.875,
-    "mrr": 0.875,
-    "answer_relevance_simple": 0.689,
+    "questions": 10,
+    "precision_at_k": 0.7,
+    "recall_at_k": 0.7,
+    "mrr": 0.7,
+    "answer_relevance_simple": 0.585,
     "faithfulness_llm_judge": null,
-    "avg_latency_ms": 5425
+    "avg_latency_ms": 6397
   },
   {
+    "retriever": "hybrid",
+    "k": 1,
+    "questions": 10,
+    "precision_at_k": 0.8,
+    "recall_at_k": 0.8,
+    "mrr": 0.8,
+    "answer_relevance_simple": 0.634,
+    "faithfulness_llm_judge": null,
+    "avg_latency_ms": 5694
+  },
+  {
+    "retriever": "bm25",
     "k": 3,
-    "questions": 8,
-    "precision_at_k": 0.333,
-    "recall_at_k": 1.0,
-    "mrr": 0.938,
-    "answer_relevance_simple": 0.715,
+    "questions": 10,
+    "precision_at_k": 0.3,
+    "recall_at_k": 0.9,
+    "mrr": 0.8,
+    "answer_relevance_simple": 0.673,
     "faithfulness_llm_judge": null,
-    "avg_latency_ms": 6535
+    "avg_latency_ms": 6957
   },
   {
-    "k": 5,
-    "questions": 8,
-    "precision_at_k": 0.2,
-    "recall_at_k": 1.0,
-    "mrr": 0.938,
-    "answer_relevance_simple": 0.779,
+    "retriever": "hybrid",
+    "k": 3,
+    "questions": 10,
+    "precision_at_k": 0.3,
+    "recall_at_k": 0.9,
+    "mrr": 0.85,
+    "answer_relevance_simple": 0.654,
     "faithfulness_llm_judge": null,
-    "avg_latency_ms": 8134
+    "avg_latency_ms": 7874
   }
 ]

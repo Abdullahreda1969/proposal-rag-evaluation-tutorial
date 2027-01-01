@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import List, Dict, Any
 
-from rag_pipeline import load_corpus, BM25Retriever, run_query, call_ollama
+from rag_pipeline import load_corpus, BM25Retriever, HybridRetriever, run_query, call_ollama
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS_PATH = ROOT / "eval" / "questions.jsonl"
@@ -65,12 +65,12 @@ def answer_relevance_simple(answer: str, reference_answer: str) -> float:
 def llm_judge_faithfulness(question: str, context: str, answer: str) -> float:
     prompt = (
         "You are a strict evaluator. Rate how well the ANSWER is supported by the CONTEXT for the QUESTION, "
-        "on a scale from 0 to 1 (0 = unsupported/hallucinated, 1 = fully supported). "
-        "Return ONLY a number with two decimals.\n\n"
+        "on a scale from 0.0 to 1.0 (0.0 = unsupported/hallucinated, 1.0 = fully supported). "
+        "Return ONLY a single decimal number between 0.0 and 1.0, nothing else.\n\n"
         f"QUESTION: {question}\n\nCONTEXT:\n{context}\n\nANSWER:\n{answer}\n\nSCORE:"
     )
     try:
-        raw = call_ollama(prompt, timeout=60)
+        raw = call_ollama(prompt, model="qwen2.5:1.5b", timeout=60)
         m = re.search(r"([01](?:\.\d+)?)", raw)
         if m:
             val = float(m.group(1))
@@ -80,10 +80,12 @@ def llm_judge_faithfulness(question: str, context: str, answer: str) -> float:
     return 0.0
 
 
-def evaluate(k: int = 3, use_llm_judge: bool = False) -> Dict[str, Any]:
+
+def evaluate(k: int = 3, retriever_type: str = "hybrid", use_llm_judge: bool = True) -> Dict[str, Any]:
     docs = load_corpus()
-    retriever = BM25Retriever(docs)
+    retriever = HybridRetriever(docs) if retriever_type == "hybrid" else BM25Retriever(docs)
     questions = load_questions()
+    # ... (بقية الكود داخل الحلقة كما هو تماماً دون تغيير) ...
 
     per_q = []
     p_sum = r_sum = mrr_sum = rel_sum = faith_sum = 0.0
@@ -125,6 +127,7 @@ def evaluate(k: int = 3, use_llm_judge: bool = False) -> Dict[str, Any]:
 
     n = len(questions)
     summary = {
+        "retriever": retriever_type,
         "k": k,
         "questions": n,
         "precision_at_k": round(p_sum / n, 3),
@@ -167,8 +170,14 @@ def write_reports(report: Dict[str, Any]) -> None:
     REPORT_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
+
 if __name__ == "__main__":
-    rep = evaluate(k=3, use_llm_judge=False)
-    write_reports(rep)
-    print(json.dumps(rep["summary"], indent=2))
-    print("Reports written to docs/evaluation_report.json and docs/evaluation_report.md")
+    print("--- Running Baseline (BM25) ---")
+    rep_bm25 = evaluate(k=3, retriever_type="bm25", use_llm_judge=False)
+    print(json.dumps(rep_bm25["summary"], indent=2))
+
+    print("\n--- Running Upgraded (Hybrid: BM25 + all-minilm) ---")
+    rep_hybrid = evaluate(k=3, retriever_type="hybrid", use_llm_judge=False)
+    write_reports(rep_hybrid)
+    print(json.dumps(rep_hybrid["summary"], indent=2))
+    print("\nUpgraded reports written to docs/evaluation_report.json and docs/evaluation_report.md")

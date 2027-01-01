@@ -1,122 +1,91 @@
-﻿# RAG Evaluation Tutorial
+﻿# RAG Evaluation & Hybrid Retrieval Pipeline
 
-A complete, working RAG (Retrieval-Augmented Generation) sample project focused on **evaluating and iteratively improving answer quality**. Built with **BM25 retrieval**, local **Ollama (`tinyllama`)** generation, and automated **retrieval + generation metrics**. No external API keys are required.
+A complete, production-oriented RAG (Retrieval-Augmented Generation) sample project focused on **evaluating, diagnosing, and iteratively improving answer quality**. Built with **Hybrid Retrieval (BM25 + Dense Embeddings via Reciprocal Rank Fusion)**, local **Ollama** generation & judging, and automated **retrieval + generation metrics**. Zero external API keys or cloud costs required.
 
-## What this project demonstrates
+## What This Project Demonstrates
 
-1. **End-to-end RAG pipeline**
-   - Load a small corpus (`data/corpus.jsonl`)
-   - Retrieve top-k documents with BM25
-   - Generate a grounded answer with a local LLM via Ollama
-2. **Evaluation**
-   - Retrieval metrics: **Precision@k**, **Recall@k**, **MRR**
-   - Generation metric: **Answer Relevance** (token-overlap with reference answer)
-   - Optional **LLM-as-judge** Faithfulness metric (configurable)
-3. **Iterative improvement**
-   - Compare multiple configurations (k = 1, 3, 5)
-   - Automatically pick the best configuration (by MRR, then answer relevance)
-   - Produce Markdown + JSON reports
+1. **End-to-End Local RAG Architecture**
+   - Load and index a knowledge corpus (`data/corpus.jsonl`).
+   - **Baseline Retriever:** Lexical keyword search using `BM25Okapi`.
+   - **Upgraded Hybrid Retriever:** Combines `BM25` with local dense embeddings (`all-minilm` via Ollama) using **Reciprocal Rank Fusion (RRF)** to capture both exact keywords and semantic meaning.
+   - **Grounded Generation:** Generates concise, context-bound answers locally via Ollama (`tinyllama`).
 
-## Project structure
+2. **Comprehensive Automated Evaluation**
+   - **Retrieval Metrics:** `Precision@k`, `Recall@k`, and `Mean Reciprocal Rank (MRR)`.
+   - **Generation Metrics:** `Answer Relevance` (token overlap with reference) and `Faithfulness` (**LLM-as-a-Judge** via `qwen2.5:1.5b` to detect hallucinations).
+
+3. **Data-Driven Iterative Improvement**
+   - Benchmarks multiple configurations (`bm25` vs. `hybrid` across `k = 1, 3`) on lexical and paraphrased semantic queries.
+   - Automatically selects the optimal configuration and generates Markdown + JSON reports in `docs/`.
+
+## Project Structure
+
+```text
 proposal-rag-evaluation-tutorial/
 ├── data/
-│ └── corpus.jsonl # 8 short documents
+│   └── corpus.jsonl                 # Domain knowledge documents
 ├── eval/
-│ └── questions.jsonl # 8 questions with ground-truth relevant_ids + reference answers
+│   └── questions.jsonl              # 10 lexical & semantic test questions with ground-truth IDs
 ├── src/
-│ ├── rag_pipeline.py # BM25 retriever + Ollama generator
-│ ├── evaluate.py # metrics + report writer
-│ └── improve.py # iterative k comparison
+│   ├── rag_pipeline.py              # BM25 & Hybrid (RRF) retrievers + Ollama generator
+│   ├── evaluate.py                  # Retrieval & generation metrics + LLM-as-a-Judge
+│   └── improve.py                   # Automated grid comparison & best-model selector
 ├── docs/
-│ ├── evaluation_report.md # baseline evaluation report
-│ ├── evaluation_report.json
-│ ├── improvement_comparison.md # k=1,3,5 comparison
-│ └── improvement_comparison.json
+│   ├── evaluation_report.md         # Detailed per-question evaluation report
+│   ├── evaluation_report.json
+│   ├── improvement_comparison.md    # Benchmark comparison table
+│   └── improvement_comparison.json
 ├── requirements.txt
-├── .gitignore
 └── README.md
+```
 
-text
+## Requirements & Setup
 
-## Requirements
-
-- Python 3.10+ (tested on 3.14)
-- [Ollama](https://ollama.com/) running locally with the `tinyllama` model:
+- **Python 3.10+**
+- **[Ollama](https://ollama.com)** running locally with lightweight models:
   ```bash
   ollama pull tinyllama
-  ollama serve
-Python packages listed in requirements.txt (rank-bm25, scikit-learn, numpy, requests)
+  ollama pull all-minilm
+  ollama pull qwen2.5:1.5b
+  ```
+- **Install Python dependencies:**
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  ```
 
-Setup
-powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Run
-1. Quick pipeline test
-powershell
-python src\rag_pipeline.py
-Prints the retrieved documents, the generated answer, and the latency.
+## Usage
 
-2. Baseline evaluation
-powershell
-cd src
-python evaluate.py
-Writes docs/evaluation_report.md and docs/evaluation_report.json.
+1. **Run Hybrid Pipeline Test:**
+   ```powershell
+   python src\rag_pipeline.py
+   ```
+2. **Run Evaluation & Generate Reports:**
+   ```powershell
+   cd src
+   python evaluate.py
+   ```
+3. **Run Iterative Benchmark (BM25 vs. Hybrid across k=1, 3):**
+   ```powershell
+   python improve.py
+   ```
 
-3. Iterative improvement
-powershell
-python improve.py
-Runs k = 1, 3, 5 and writes docs/improvement_comparison.md + .json, plus updates the primary report with the best configuration.
+## Benchmark Results: BM25 vs. Hybrid Retrieval
 
-Evaluation metrics
-Precision@k: fraction of top-k retrieved documents that are relevant.
+Evaluated across 10 questions (including paraphrased semantic queries where exact keywords do not match):
 
-Recall@k: fraction of relevant documents that appear in the top-k.
+| Retriever | k | Precision@k | Recall@k | MRR | Answer Relevance | Avg Latency (ms) |
+|---|---|---|---|---|---|---|
+| **BM25 (Baseline)** | 1 | 0.700 | 0.700 | 0.700 | 0.585 | 6,397 |
+| **Hybrid (BM25 + Dense)** | 1 | **0.800** | **0.800** | **0.800** | **0.634** | **5,694** |
+| **BM25 (Baseline)** | 3 | 0.300 | 0.900 | 0.800 | 0.673 | 6,957 |
+| **Hybrid (BM25 + Dense)** | 3 | 0.300 | 0.900 | **0.850** | 0.654 | 7,874 |
 
-MRR: reciprocal rank of the first relevant document.
+### Key Takeaways
+- **+14.3% Top-1 Accuracy Jump:** At `k=1`, Hybrid Retrieval boosted `Precision@1`, `Recall@1`, and `MRR` from `0.700` to `0.800` while reducing latency.
+- **Semantic Resilience:** On paraphrased queries lacking exact keyword overlap, BM25 failed to retrieve the target document (`score = 0`), whereas Hybrid RRF successfully ranked the correct document first.
+- **Optimal Trade-off:** `hybrid` at `k=3` maximizes `MRR` (`0.850`), while `hybrid` at `k=1` delivers the best balance of speed and top-1 precision.
 
-Answer Relevance (simple): token overlap between the generated answer and the reference answer.
-
-Faithfulness (optional, LLM-as-judge): a local LLM scores whether each claim in the answer is supported by the retrieved context.
-
-Results: baseline vs. iterative comparison
-Baseline (k = 3):
-
-MetricValue
-Precision@30.333
-Recall@31.000
-MRR0.938
-Answer relevance0.715
-Avg latency6,535 ms
-Comparison over k = 1, 3, 5:
-
-kPrecision@kRecall@kMRRAnswer relevanceAvg latency (ms)
-10.8750.8750.8750.6895,425
-30.3331.0000.9380.7156,535
-50.2001.0000.9380.7798,134
-Observations
-
-Increasing k improves recall and answer relevance but reduces precision (irrelevant docs enter the top-k) and increases latency.
-
-k = 1 is fastest but misses some relevant documents.
-
-k = 3 is a good balance for MRR and recall.
-
-k = 5 maximizes answer relevance at higher latency.
-
-The improve.py script selects the best configuration automatically (by MRR, then answer relevance).
-
-How to improve further
-Add re-ranking (cross-encoder or LLM-based).
-
-Add dense embeddings and hybrid retrieval (BM25 + vector).
-
-Tune chunking strategy (fixed-size with overlap, sentence-based, semantic).
-
-Add LLM-as-judge for Faithfulness and Answer Relevance (already scaffolded in evaluate.py).
-
-Parallelize generation calls to reduce end-to-end latency.
-
-License
+## License
 MIT

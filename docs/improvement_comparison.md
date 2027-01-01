@@ -1,14 +1,10 @@
-# Iterative Improvement Comparison
+# RAG Iterative Improvement Comparison (BM25 vs. Hybrid)
 
-| k | Precision@k | Recall@k | MRR | Answer relevance | Avg latency (ms) |
-|---|---|---|---|---|---|
-| 1 | 0.875 | 0.875 | 0.875 | 0.689 | 5425 |
-| 3 | 0.333 | 1.0 | 0.938 | 0.715 | 6535 |
-| 5 | 0.2 | 1.0 | 0.938 | 0.779 | 8134 |
+| Retriever | k | Precision@k | Recall@k | MRR | Answer Relevance | Avg Latency (ms) |
+|---|---|---|---|---|---|---|
+| bm25 | 1 | 0.7 | 0.7 | 0.7 | 0.585 | 6397 |
+| hybrid | 1 | 0.8 | 0.8 | 0.8 | 0.634 | 5694 |
+| bm25 | 3 | 0.3 | 0.9 | 0.8 | 0.673 | 6957 |
+| hybrid | 3 | 0.3 | 0.9 | 0.85 | 0.654 | 7874 |
 
-**Best configuration (by MRR, then answer relevance): k = 5**
-
-Observations:
-- Increasing k improves recall but can reduce precision because irrelevant docs enter the top-k.
-- MRR rewards configurations where the first relevant doc appears early.
-- Latency grows with longer prompts (more context) — trade-off between quality and speed.
+**Best Configuration Selected:** `retriever=hybrid`, `k=3` (MRR: 0.85, Relevance: 0.654).
